@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Análise preditiva de xG no futebol | Davi César</title>
+  <meta name="description" content="Case: modelo de Gols Esperados (xG) e app em Angular para comparar finalizações antes, durante e depois da pandemia.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="container">
+    <a class="brand" href="index.html"><span class="mono">DC</span> Davi César</a>
+    <nav class="links">
+      <a href="index.html#sobre">Sobre</a>
+      <a href="index.html#projetos" class="active">Projetos</a>
+      <a href="index.html#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container case-hero">
+    <a class="back" href="index.html#projetos">← Voltar aos projetos</a>
+    <div class="eyebrow">Dados · Machine Learning · TCC</div>
+    <h1>Análise preditiva de Gols Esperados (xG) no futebol</h1>
+    <p class="lead">Meu Trabalho de Conclusão de Curso: um modelo de xG treinado com dados abertos de eventos de partidas e um app em Angular para explorar os resultados, comparando a qualidade das finalizações antes, durante e depois da pandemia de COVID-19.</p>
+
+    <div class="meta">
+      <div><span>Tipo</span><strong>TCC (monografia)</strong></div>
+      <div><span>Meu papel</span><strong>Autor: dados, modelo e app</strong></div>
+      <div><span>Período</span><strong>2026</strong></div>
+      <div><span>Stack</span><strong>Python · Angular</strong></div>
+    </div>
+  </div>
+
+  <div class="container case-body">
+
+    <div class="block">
+      <h2>Contexto</h2>
+      <div>
+        <p>Gols Esperados (xG) é uma métrica que estima a probabilidade de uma finalização virar gol, com base em características do chute, como distância, ângulo, parte do corpo e tipo de jogada. Ela ajuda a medir a <strong>qualidade</strong> das chances criadas, e não só o placar.</p>
+        <p>A pandemia de COVID-19 mudou o futebol de forma inédita: jogos sem torcida, calendário comprimido e mudanças nas regras de substituição. A pergunta do trabalho foi: <strong>o desempenho ofensivo, medido pela qualidade das finalizações, mudou entre o período antes, durante e depois da pandemia?</strong></p>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>Meu papel</h2>
+      <div>
+        <p>Fiz o projeto de ponta a ponta, sob orientação acadêmica: levantamento bibliográfico, coleta e limpeza dos dados, construção do dataset, modelagem do xG, desenvolvimento do app de visualização e escrita da monografia.</p>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>Processo</h2>
+      <div>
+        <ul>
+          <li><strong>Recorte do estudo:</strong> três temporadas, uma antes da pandemia, a temporada durante a pandemia e a temporada 2022/23 como pós-pandemia, unificadas em um único dataset.</li>
+          <li><strong>Coleta:</strong> dados de eventos de finalizações a partir do StatsBomb Open Data (via <code>statsbombpy</code>) e do Understat, cobrindo ligas europeias como La Liga, Premier League, Bundesliga e Serie A.</li>
+          <li><strong>Limpeza e preparação:</strong> padronização dos eventos de chute, tratamento de dados ausentes e criação de variáveis como distância e ângulo até o gol, tipo de finalização e parte do corpo.</li>
+          <li><strong>Segmentação:</strong> marcação de cada finalização com o período (pré, durante e pós-pandemia) para permitir a comparação.</li>
+          <li><strong>Modelagem:</strong> treino de um modelo de classificação que estima a probabilidade de gol de cada finalização, com <code>scikit-learn</code>, e análise estatística com <code>SciPy</code>.</li>
+          <li><strong>Visualização:</strong> app em Angular para escolher a temporada e o tipo de finalização e ver o xG correspondente.</li>
+        </ul>
+
+        <figure class="figure">
+          <svg viewBox="0 0 760 150" role="img" aria-label="Pipeline do projeto: coleta, limpeza, segmentação, modelo e app">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="#9aa5b5"/>
+              </marker>
+            </defs>
+            <g font-family="Inter, sans-serif" font-size="13" text-anchor="middle">
+              <rect x="5" y="40" width="130" height="70" rx="12" fill="#151a22" stroke="#5aa9ff"/>
+              <text x="70" y="70" fill="#e8ecf2" font-weight="700">Coleta</text>
+              <text x="70" y="90" fill="#9aa5b5" font-size="11">StatsBomb · Understat</text>
+
+              <rect x="160" y="40" width="130" height="70" rx="12" fill="#151a22" stroke="#5aa9ff"/>
+              <text x="225" y="70" fill="#e8ecf2" font-weight="700">Limpeza</text>
+              <text x="225" y="90" fill="#9aa5b5" font-size="11">pandas · features</text>
+
+              <rect x="315" y="40" width="130" height="70" rx="12" fill="#151a22" stroke="#5aa9ff"/>
+              <text x="380" y="70" fill="#e8ecf2" font-weight="700">Segmentação</text>
+              <text x="380" y="90" fill="#9aa5b5" font-size="11">pré · durante · pós</text>
+
+              <rect x="470" y="40" width="130" height="70" rx="12" fill="#151a22" stroke="#3ddc97"/>
+              <text x="535" y="70" fill="#e8ecf2" font-weight="700">Modelo xG</text>
+              <text x="535" y="90" fill="#9aa5b5" font-size="11">scikit-learn · SciPy</text>
+
+              <rect x="625" y="40" width="130" height="70" rx="12" fill="#3ddc97"/>
+              <text x="690" y="70" fill="#0b0e13" font-weight="700">App Angular</text>
+              <text x="690" y="90" fill="#0b0e13" font-size="11">exploração do xG</text>
+
+              <line x1="137" y1="75" x2="156" y2="75" stroke="#9aa5b5" stroke-width="2" marker-end="url(#arr)"/>
+              <line x1="292" y1="75" x2="311" y2="75" stroke="#9aa5b5" stroke-width="2" marker-end="url(#arr)"/>
+              <line x1="447" y1="75" x2="466" y2="75" stroke="#9aa5b5" stroke-width="2" marker-end="url(#arr)"/>
+              <line x1="602" y1="75" x2="621" y2="75" stroke="#9aa5b5" stroke-width="2" marker-end="url(#arr)"/>
+            </g>
+          </svg>
+          <figcaption>Pipeline do projeto, da coleta dos dados ao app de visualização.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>Tecnologias</h2>
+      <div class="chips">
+        <span class="chip">Python</span>
+        <span class="chip">statsbombpy</span>
+        <span class="chip">pandas</span>
+        <span class="chip">scikit-learn</span>
+        <span class="chip">SciPy</span>
+        <span class="chip">matplotlib / seaborn</span>
+        <span class="chip">Jupyter</span>
+        <span class="chip">Angular</span>
+        <span class="chip">TypeScript</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>O que foi entregue</h2>
+      <div>
+        <ul>
+          <li>Dataset unificado com as finalizações das três temporadas, já segmentado por período.</li>
+          <li>Modelo de xG que estima a probabilidade de gol de cada finalização.</li>
+          <li>App em Angular para explorar o xG por temporada e tipo de finalização.</li>
+          <li>Monografia com fundamentação teórica, metodologia e análise comparativa, com defesa na CESAR School em dezembro de 2026.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>O que aprendi</h2>
+      <div>
+        <p>Trabalhar com dados reais de futebol mostrou que a maior parte do esforço está na preparação: entender o formato dos eventos, padronizar fontes diferentes e definir bem o recorte antes de modelar. Também aprendi a ligar a parte analítica a um produto: o app em Angular transformou o modelo em algo que outra pessoa consegue explorar sem abrir um notebook.</p>
+        <p>Como próximos passos, o modelo pode ganhar variáveis mais detalhadas, como pé dominante e mais tipos de finalização.</p>
+      </div>
+    </div>
+
+    <a class="next-case" href="case-chatbot.html">
+      <div><span>Próximo case</span><strong>Chatbot de atendimento para WhatsApp</strong></div>
+      <div>→</div>
+    </a>
+  </div>
+</main>
+
+<footer>
+  <div class="container">© 2026 Davi César Pereira Alves dos Santos · Recife, PE</div>
+</footer>
+
+</body>
+</html>

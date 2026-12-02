@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chatbot de atendimento para WhatsApp | Davi César</title>
+  <meta name="description" content="Case: chatbot de atendimento para WhatsApp com fluxos no n8n, integração via API e respostas com IA.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="container">
+    <a class="brand" href="index.html"><span class="mono">DC</span> Davi César</a>
+    <nav class="links">
+      <a href="index.html#sobre">Sobre</a>
+      <a href="index.html#projetos" class="active">Projetos</a>
+      <a href="index.html#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container case-hero">
+    <a class="back" href="index.html#projetos">← Voltar aos projetos</a>
+    <div class="eyebrow">Automação · IA · n8n</div>
+    <h1>Chatbot de atendimento para WhatsApp</h1>
+    <p class="lead">Um chatbot que responde clientes no WhatsApp de forma automática, com fluxos de conversa construídos no n8n e respostas geradas por um modelo de IA de baixo custo. Pensado para pequenos negócios que não têm equipe dedicada ao atendimento.</p>
+
+    <div class="meta">
+      <div><span>Tipo</span><strong>Automação / produto</strong></div>
+      <div><span>Meu papel</span><strong>Desenvolvedor responsável</strong></div>
+      <div><span>Período</span><strong>2026</strong></div>
+      <div><span>Stack</span><strong>n8n · WhatsApp · IA</strong></div>
+    </div>
+  </div>
+
+  <div class="container case-body">
+
+    <div class="block">
+      <h2>Contexto</h2>
+      <div>
+        <p>Para muitos pequenos negócios, o WhatsApp é o principal canal com o cliente. O problema é que boa parte das mensagens são perguntas repetidas (horário, preço, como funciona, onde fica) e responder tudo manualmente toma tempo e atrasa o atendimento.</p>
+        <p>A ideia foi criar um assistente que resolva essas conversas sozinho, a qualquer hora, e que possa ser adaptado para negócios diferentes sem reescrever tudo do zero.</p>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>Meu papel</h2>
+      <div>
+        <p>Desenvolvi o chatbot por completo: desenho dos fluxos de conversa, integrações, configuração do modelo de IA, testes e ajustes contínuos dos fluxos.</p>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>Como funciona</h2>
+      <div>
+        <ul>
+          <li><strong>Entrada da mensagem:</strong> a mensagem do cliente chega pelo WhatsApp e é enviada a um webhook no n8n por meio de uma API de WhatsApp (Evolution API / WAHA).</li>
+          <li><strong>Fluxos no n8n:</strong> o workflow identifica o tipo de pedido e decide o caminho, seja uma resposta pronta, uma consulta ou o encaminhamento para uma pessoa.</li>
+          <li><strong>Resposta com IA:</strong> quando a pergunta é aberta, um modelo de linguagem de baixo custo (como o Claude Haiku) gera a resposta com base nas instruções e informações do negócio.</li>
+          <li><strong>Memória da conversa:</strong> o histórico recente é guardado para que o bot mantenha o contexto entre mensagens.</li>
+          <li><strong>Envio da resposta:</strong> o n8n devolve a resposta ao cliente pelo mesmo canal.</li>
+        </ul>
+
+        <figure class="figure">
+          <svg viewBox="0 0 760 210" role="img" aria-label="Fluxo do chatbot: WhatsApp, API, n8n, modelo de IA e resposta">
+            <defs>
+              <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="#9aa5b5"/>
+              </marker>
+            </defs>
+            <g font-family="Inter, sans-serif" font-size="13" text-anchor="middle">
+              <rect x="5" y="70" width="130" height="70" rx="12" fill="#151a22" stroke="#5aa9ff"/>
+              <text x="70" y="100" fill="#e8ecf2" font-weight="700">Cliente</text>
+              <text x="70" y="120" fill="#9aa5b5" font-size="11">WhatsApp</text>
+
+              <rect x="165" y="70" width="140" height="70" rx="12" fill="#151a22" stroke="#5aa9ff"/>
+              <text x="235" y="100" fill="#e8ecf2" font-weight="700">API WhatsApp</text>
+              <text x="235" y="120" fill="#9aa5b5" font-size="11">Evolution / WAHA</text>
+
+              <rect x="335" y="50" width="170" height="110" rx="12" fill="#151a22" stroke="#3ddc97" stroke-width="2"/>
+              <text x="420" y="85" fill="#e8ecf2" font-weight="700">Workflow n8n</text>
+              <text x="420" y="107" fill="#9aa5b5" font-size="11">webhook · regras</text>
+              <text x="420" y="125" fill="#9aa5b5" font-size="11">memória · roteamento</text>
+
+              <rect x="545" y="10" width="200" height="60" rx="12" fill="#3ddc97"/>
+              <text x="645" y="37" fill="#0b0e13" font-weight="700">Modelo de IA</text>
+              <text x="645" y="55" fill="#0b0e13" font-size="11">resposta a perguntas abertas</text>
+
+              <rect x="545" y="140" width="200" height="60" rx="12" fill="#151a22" stroke="#5aa9ff"/>
+              <text x="645" y="167" fill="#e8ecf2" font-weight="700">Respostas prontas</text>
+              <text x="645" y="185" fill="#9aa5b5" font-size="11">ou encaminhar a uma pessoa</text>
+
+              <line x1="137" y1="105" x2="161" y2="105" stroke="#9aa5b5" stroke-width="2" marker-end="url(#arr2)"/>
+              <line x1="307" y1="105" x2="331" y2="105" stroke="#9aa5b5" stroke-width="2" marker-end="url(#arr2)"/>
+              <line x1="507" y1="80" x2="541" y2="50" stroke="#9aa5b5" stroke-width="2" marker-end="url(#arr2)"/>
+              <line x1="507" y1="130" x2="541" y2="165" stroke="#9aa5b5" stroke-width="2" marker-end="url(#arr2)"/>
+            </g>
+          </svg>
+          <figcaption>Caminho de uma mensagem: do WhatsApp do cliente até a resposta automática.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>Tecnologias</h2>
+      <div class="chips">
+        <span class="chip">n8n</span>
+        <span class="chip">Evolution API / WAHA</span>
+        <span class="chip">Webhooks</span>
+        <span class="chip">LLMs (Claude Haiku ou similar)</span>
+        <span class="chip">Engenharia de prompt</span>
+        <span class="chip">Integração de sistemas</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>O que foi entregue</h2>
+      <div>
+        <ul>
+          <li>Chatbot funcional no WhatsApp, respondendo de forma automática.</li>
+          <li>Fluxos de conversa organizados no n8n, fáceis de adaptar para outro negócio trocando as informações e instruções.</li>
+          <li>Automação de rotinas operacionais e integração entre sistemas.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>O que aprendi e próximos passos</h2>
+      <div>
+        <p>O projeto mostrou que o maior desafio de um chatbot não é a IA em si, e sim o desenho da conversa: prever o que o cliente vai perguntar, decidir quando o bot responde e quando passa para uma pessoa, e manter o custo baixo usando modelos menores.</p>
+        <p>Melhorias planejadas:</p>
+        <ul>
+          <li>Trocar a memória simples por <strong>Redis</strong>, para guardar o contexto das conversas de forma mais robusta.</li>
+          <li>Adicionar <strong>autenticação nos webhooks</strong>, para aumentar a segurança da integração.</li>
+        </ul>
+      </div>
+    </div>
+
+    <a class="next-case" href="case-xg.html">
+      <div><span>Outro case</span><strong>Análise preditiva de Gols Esperados (xG) no futebol</strong></div>
+      <div>→</div>
+    </a>
+  </div>
+</main>
+
+<footer>
+  <div class="container">© 2026 Davi César Pereira Alves dos Santos · Recife, PE</div>
+</footer>
+
+</body>
+</html>
